@@ -31,16 +31,20 @@ footer{font-size:12px;opacity:.7;text-align:center;padding:14px 16px calc(14px +
 <main>
  <img src="logo-ngang-trang.png" alt="Vietnam America Schools">
  <h1>Nhận xét học sinh Toàn diện</h1>
- <p id="tt">Đang mở ứng dụng…</p>
+ <p id="tt">Đang chuẩn bị…</p>
  <a class="nut" id="nut" href="#" style="display:none">Mở ứng dụng</a>
- <div class="huong">Đăng nhập bằng đúng email đã đăng ký với nhà trường. Nếu báo “không mở được tệp”, hãy mở bằng tab ẩn danh hoặc trình duyệt chỉ đăng nhập một tài khoản Google.<br><br>Lưu ra màn hình chính: iPhone bấm Chia sẻ → “Thêm vào MH chính”; Android bấm ⋮ → “Thêm vào màn hình chính”.</div>
+ <div class="huong" id="huong"><b>Lưu biểu tượng ra màn hình chính</b> (làm một lần):<br>iPhone: bấm nút Chia sẻ <span aria-hidden="true">⎋</span> ở thanh dưới Safari → “Thêm vào MH chính”.<br>Android: bấm ⋮ ở góc trên Chrome → “Thêm vào màn hình chính”.<br><br>Đăng nhập bằng <b>email</b> đã đăng ký với nhà trường và mật khẩu được cấp. Quên mật khẩu: bấm “Quên mật khẩu?” trong ứng dụng.</div>
 </main>
 <footer>VA Schools · HĐHT khối Phổ thông</footer>
 <script>
+// Chi tu chuyen khi mo tu bieu tuong man hinh chinh (che do standalone); mo bang trinh duyet thi dung lai
+// de GV kip "Them vao man hinh chinh".
 (function(){var u=window.EXEC_URL,n=document.getElementById('nut'),t=document.getElementById('tt');
  if(!u){t.textContent='Ứng dụng đang được chuẩn bị, vui lòng quay lại sau.';return}
- n.href=u;n.style.display='inline-block';t.textContent='Bấm nút dưới đây nếu ứng dụng không tự mở.';
- var o=new URLSearchParams(location.search);if(!o.has('o'))setTimeout(function(){location.href=u},600)})();
+ n.href=u;n.style.display='inline-block';
+ var tuBieuTuong=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+ if(tuBieuTuong){t.textContent='Đang mở ứng dụng…';document.getElementById('huong').style.display='none';setTimeout(function(){location.href=u},300)}
+ else t.textContent='Bấm “Mở ứng dụng” để vào. Nên lưu biểu tượng ra màn hình chính để lần sau mở nhanh.'})();
 </script>
 </body>
 </html>

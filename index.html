@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhận xét HS Toàn diện</title>
+<meta name="theme-color" content="#9A0036">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nhận xét TD">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600;700&family=Platypi:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--do:#9A0036}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Reddit Sans",-apple-system,Arial,sans-serif;background:var(--do);color:#fff;display:flex;flex-direction:column}
+.dai{height:6px;background:linear-gradient(90deg,#009082 0 20%,#725139 20% 40%,#9A0036 40% 60%,#C49C57 60% 80%,#1750B5 80% 100%)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
+main img{height:56px;margin-bottom:28px}
+h1{font-family:Platypi,Georgia,serif;font-size:26px;margin:0 0 8px}
+p{margin:0 0 24px;opacity:.88;line-height:1.5;max-width:340px}
+a.nut{display:inline-block;background:#fff;color:var(--do);font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px;font-size:17px}
+.huong{margin-top:28px;font-size:13px;opacity:.8;max-width:340px;line-height:1.55}
+footer{font-size:12px;opacity:.7;text-align:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="dai"></div>
+<main>
+ <img src="logo-ngang-trang.png" alt="Vietnam America Schools">
+ <h1>Nhận xét học sinh Toàn diện</h1>
+ <p id="tt">Đang mở ứng dụng…</p>
+ <a class="nut" id="nut" href="#" style="display:none">Mở ứng dụng</a>
+ <div class="huong">Đăng nhập bằng đúng email đã đăng ký với nhà trường. Nếu báo “không mở được tệp”, hãy mở bằng tab ẩn danh hoặc trình duyệt chỉ đăng nhập một tài khoản Google.<br><br>Lưu ra màn hình chính: iPhone bấm Chia sẻ → “Thêm vào MH chính”; Android bấm ⋮ → “Thêm vào màn hình chính”.</div>
+</main>
+<footer>VA Schools · HĐHT khối Phổ thông</footer>
+<script>
+(function(){var u=window.EXEC_URL,n=document.getElementById('nut'),t=document.getElementById('tt');
+ if(!u){t.textContent='Ứng dụng đang được chuẩn bị, vui lòng quay lại sau.';return}
+ n.href=u;n.style.display='inline-block';t.textContent='Bấm nút dưới đây nếu ứng dụng không tự mở.';
+ var o=new URLSearchParams(location.search);if(!o.has('o'))setTimeout(function(){location.href=u},600)})();
+</script>
+</body>
+</html>
